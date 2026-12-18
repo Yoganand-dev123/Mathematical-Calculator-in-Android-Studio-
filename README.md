@@ -46,8 +46,202 @@ Java event-handling methods are used to perform the selected mathematical operat
 8.	Display the calculated result.
 9.	Repeat the process for another operation.
 10.	Stop.
+# PROGRAM
+# XML
+```
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="MATHEMATICAL CALCULATOR"
+    android:textSize="24sp"
+    android:textStyle="bold"
+    android:textColor="#173B70"
+    android:gravity="center"
+    android:padding="15dp"/>
 
+<EditText
+    android:id="@+id/num1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter First Number"
+    android:inputType="numberDecimal|numberSigned"
+    android:padding="15dp"
+    android:layout_marginTop="20dp"/>
+
+<EditText
+    android:id="@+id/num2"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter Second Number"
+    android:inputType="numberDecimal|numberSigned"
+    android:padding="15dp"
+    android:layout_marginTop="15dp"/>
+
+<Button
+    android:id="@+id/btnAdd"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="ADDITION (+)"
+    android:layout_marginTop="20dp"/>
+
+<Button
+    android:id="@+id/btnSub"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="SUBTRACTION (-)"/>
+
+<Button
+    android:id="@+id/btnMul"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="MULTIPLICATION (*)"/>
+
+<Button
+    android:id="@+id/btnDiv"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="DIVISION (/)"/>
+
+<TextView
+    android:id="@+id/txtResult"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Result: "
+    android:textSize="23sp"
+    android:textStyle="bold"
+    android:textColor="#173B70"
+    android:gravity="center"
+    android:padding="20dp"
+    android:layout_marginTop="15dp"/>
+
+<Button
+    android:id="@+id/btnClear"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="CLEAR"
+    android:backgroundTint="#D32F2F"/>
+```
+# ACTIVITY MAIN
+```package com.example.calculator;
+
+import android.os.Bundle; import android.view.View; import android.widget.Button; import android.widget.EditText; import android.widget.TextView; import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.text.DecimalFormat;
+
+public class MainActivity extends AppCompatActivity {
+
+EditText num1, num2;
+Button add, sub, mul, div, clear;
+TextView result;
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    num1 = findViewById(R.id.num1);
+    num2 = findViewById(R.id.num2);
+
+    add = findViewById(R.id.btnAdd);
+    sub = findViewById(R.id.btnSub);
+    mul = findViewById(R.id.btnMul);
+    div = findViewById(R.id.btnDiv);
+    clear = findViewById(R.id.btnClear);
+
+    result = findViewById(R.id.txtResult);
+
+    add.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            calculate('+');
+        }
+    });
+
+    sub.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            calculate('-');
+        }
+    });
+
+    mul.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            calculate('*');
+        }
+    });
+
+    div.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            calculate('/');
+        }
+    });
+
+    clear.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            num1.setText("");
+            num2.setText("");
+            result.setText("Result: ");
+            num1.requestFocus();
+        }
+    });
+}
+
+private void calculate(char operator) {
+
+    String value1 = num1.getText().toString().trim();
+    String value2 = num2.getText().toString().trim();
+
+    if (value1.isEmpty() || value2.isEmpty()) {
+        Toast.makeText(this,
+                "Please enter both numbers",
+                Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    try {
+        double a = Double.parseDouble(value1);
+        double b = Double.parseDouble(value2);
+        double answer = 0;
+
+        switch (operator) {
+
+            case '+':
+                answer = a + b;
+                break;
+
+            case '-':
+                answer = a - b;
+                break;
+
+            case '*':
+                answer = a * b;
+                break;
+
+            case '/':
+                if (b == 0) {
+                    result.setText("Result: Cannot divide by zero");
+                    return;
+                }
+                answer = a / b;
+                break;
+        }
+
+        DecimalFormat df = new DecimalFormat("0.##########");
+        result.setText("Result: " + df.format(answer));
+
+    } catch (NumberFormatException e) {
+        result.setText("Result: Invalid input");
+    }
+}
+}
+```
 # EXPECTED OUTPUT
+<img width="1917" height="1077" alt="Screenshot 2026-10-28 141954" src="https://github.com/user-attachments/assets/40c4c34f-657e-4ed4-82e7-dd4816d2b4bc" />
 
 # APPLICATION FEATURES
 •	Simple and user-friendly interface.
